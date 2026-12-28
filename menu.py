@@ -2,7 +2,7 @@ import sqlite3
 
 db = sqlite3.connect('sklad.db')
 while True:
-    poisk = input('поиск, мало, приход, выход').strip().lower()
+    poisk = input('поиск, мало, приход, продажа, выход').strip().lower()
     if poisk == 'выход':
         break
     if poisk == 'мало':
@@ -35,6 +35,27 @@ while True:
         db.commit()
         continue
 
+
+    if poisk == 'продажа':
+        nazvanie = input('введите навание препарата').strip().lower()
+        stroka = db.execute('SELECT * FROM sklad WHERE nazvanie = ?', (nazvanie,)).fetchone()
+        if stroka is None:
+            print('нет такого лекарства ')
+        else:
+            print('осталось:', stroka[1])
+            while True:
+                kolichestvo = input('введите количество препарата').strip()
+                if kolichestvo.isdigit():
+                    break
+                else:
+                    print('введите количество цифрами')
+
+            if int(kolichestvo) > stroka[1]:
+                print('столько нету ')
+            else:
+                db.execute('UPDATE sklad SET kolichestvo = kolichestvo - ? WHERE nazvanie = ?',(int(kolichestvo), nazvanie,))
+            db.commit()
+            continue
     print('нет такой комнады')
 
 db.close()
