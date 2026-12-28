@@ -54,8 +54,8 @@ while True:
                 print('столько нету ')
             else:
                 db.execute('UPDATE sklad SET kolichestvo = kolichestvo - ? WHERE nazvanie = ?',(int(kolichestvo), nazvanie,))
-            db.commit()
-            continue
+        db.commit()
+        continue
     print('нет такой комнады')
 
 db.close()
