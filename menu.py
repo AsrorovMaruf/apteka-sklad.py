@@ -2,7 +2,7 @@ import sqlite3
 
 db = sqlite3.connect('sklad.db')
 while True:
-    poisk = input('поиск, мало, приход, продажа, выход').strip().lower()
+    poisk = input('поиск, мало, приход, продажа, склад, выход').strip().lower()
     if poisk == 'выход':
         break
     if poisk == 'мало':
@@ -55,6 +55,15 @@ while True:
             else:
                 db.execute('UPDATE sklad SET kolichestvo = kolichestvo - ? WHERE nazvanie = ?',(int(kolichestvo), nazvanie,))
         db.commit()
+        continue
+
+
+    if poisk == 'склад':
+        summa = 0
+        for stroka in db.execute('SELECT * FROM sklad',):
+            print(f"{stroka[0]}: {stroka[1]}")
+            summa += int(stroka[1])
+        print('всего:', summa)
         continue
     print('нет такой комнады')
 
