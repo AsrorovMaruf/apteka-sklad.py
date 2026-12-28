@@ -20,7 +20,7 @@ while True:
         continue
 
     if poisk == 'приход':
-        nazvanie = input('введите навание препарата').strip().lower()
+        nazvanie = input('введите название препарата').strip().lower()
         while True:
             kolichestvo = input('введите количество:').strip()
             if kolichestvo.isdigit():
@@ -37,7 +37,7 @@ while True:
 
 
     if poisk == 'продажа':
-        nazvanie = input('введите навание препарата').strip().lower()
+        nazvanie = input('введите название препарата').strip().lower()
         stroka = db.execute('SELECT * FROM sklad WHERE nazvanie = ?', (nazvanie,)).fetchone()
         if stroka is None:
             print('нет такого лекарства ')
@@ -65,6 +65,6 @@ while True:
             summa += int(stroka[1])
         print('всего:', summa)
         continue
-    print('нет такой комнады')
+    print('нет такой команды')
 
 db.close()
