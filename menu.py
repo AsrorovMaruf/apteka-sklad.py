@@ -63,28 +63,28 @@ def pokazat_sklad():
 
 
 while True:
-    poisk = input('поиск, мало, приход, продажа, склад, выход').strip().lower()
-    if poisk == 'выход':
+    komanda = input('поиск, мало, приход, продажа, склад, выход').strip().lower()
+    if komanda == 'выход':
         break
-    if poisk == 'мало':
+    if komanda == 'мало':
         pokazat_malo()
         continue
 
-    if poisk == 'поиск':
+    if komanda == 'поиск':
         poisk_lekarstvo()
         continue
 
-    if poisk == 'приход':
+    if komanda == 'приход':
         prihod()
         continue
 
 
-    if poisk == 'продажа':
+    if komanda == 'продажа':
         prodazha()
         continue
 
 
-    if poisk == 'склад':
+    if komanda == 'склад':
         pokazat_sklad()
         continue
     print('нет такой команды')
